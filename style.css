@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #36393f, #2f3136);
+  color: #dcddde;
+  transition: background 0.3s ease;
+}
+
+.sidebar {
+  width: 250px;
+  background: #2f3136;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.skr {
+  color: #5865f2;
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-12px);
+  }
+  60% {
+    transform: translateY(-6px);
+  }
+}
+
+.categories {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.categories li {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  font-weight: 600;
+}
+
+.categories li:hover {
+  background: #40444b;
+  transform: translateX(5px);
+}
+
+.categories li.active {
+  background: #5865f2;
+  color: #ffffff;
+}
+
+.settings {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings button, .settings select {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  color: #ffffff;
+}
+
+.settings select {
+  background: #40444b;
+}
+
+.settings button {
+  background: #5865f2;
+}
+
+.settings button:hover {
+  transform: scale(1.05);
+  background: #4752c4;
+}
+
+#theme-toggle {
+  font-size: 20px;
+  background: #40444b;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: #36393f;
+  transition: background 0.3s ease;
+}
+
+#filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+#filters input, #filters select, #filters button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #40444b;
+  color: #dcddde;
+  flex: 1;
+  min-width: 120px;
+  transition: background 0.3s ease;
+}
+
+#filters button {
+  background: #5865f2;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#filters input:focus, #filters select:focus {
+  outline: none;
+  background: #4f545c;
+}
+
+#ads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.ad-card {
+  background: #2f3136;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.5s ease;
+}
+
+.ad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.ad-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.ad-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ad-card .price {
+  font-weight: 700;
+  color: #b9bbbe;
+}
+
+.ad-card .city {
+  color: #57f287;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal:not(.hidden) {
+  opacity: 1;
+}
+
+.modal-content {
+  background: #36393f;
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: scaleIn 0.3s ease;
+  position: relative;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.modal-content input, .modal-content textarea, .modal-content select {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #40444b;
+  color: #dcddde;
+}
+
+.modal-content button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #5865f2;
+  color: #ffffff;
+  cursor: pointer;
+  margin-right: 12px;
+  transition: background 0.3s ease;
+}
+
+.modal-content button:hover {
+  background: #4752c4;
+}
+
+#ad-detail img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+.light body {
+  background: linear-gradient(135deg, #f2f3f5, #ebedef);
+  color: #2e3338;
+}
+
+.light .sidebar {
+  background: #ffffff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.light .logo {
+  color: #2e3338;
+  text-shadow: none;
+}
+
+.light .skr {
+  color: #5865f2;
+}
+
+.light .categories li:hover {
+  background: #ebedef;
+}
+
+.light .categories li.active {
+  background: #5865f2;
+  color: #ffffff;
+}
+
+.light .settings select {
+  background: #ebedef;
+  color: #2e3338;
+}
+
+.light .settings button {
+  background: #5865f2;
+}
+
+.light #theme-toggle {
+  background: #ebedef;
+}
+
+.light .main {
+  background: #f2f3f5;
+}
+
+.light #filters input, #filters select {
+  background: #ebedef;
+  color: #2e3338;
+}
+
+.light #filters button {
+  background: #5865f2;
+}
+
+.light .ad-card {
+  background: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.light .ad-card .price {
+  color: #4f545c;
+}
+
+.light .modal-content {
+  background: #ffffff;
+  color: #2e3338;
+}
+
+.light .modal-content input, .modal-content textarea, .modal-content select {
+  background: #ebedef;
+  color: #2e3338;
+}
